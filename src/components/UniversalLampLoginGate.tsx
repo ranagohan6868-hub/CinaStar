@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { api, setMemoryAuthToken } from '../api/client';
 import { AuthUser } from '../types/platform';
 import { CinaStarEmblem } from './CinaStarLogo';
+import { CinaStarMascotSvg } from './CinaStarMascotSvg';
 import { CinematicLampIntro } from './CinematicLampIntro';
 import { PasswordInput } from './PasswordInput';
 
@@ -175,6 +176,7 @@ export const UniversalLampLoginGate: React.FC<UniversalLampLoginGateProps> = ({
               </h1>
             </div>
           </div>
+          <CinaStarMascotSvg size={38} className="hidden sm:block opacity-90" />
         </div>
 
         {currentUser ? (

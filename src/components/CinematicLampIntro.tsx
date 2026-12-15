@@ -1,19 +1,15 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { LampIntroPhase, ThreeLampBoyScene } from './ThreeLampBoyScene';
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import {
+  CINASTAR_LAMP_LIT_KEY,
+  LampIntroPhase,
+  clearLampLitState,
+} from '../utils/lampState';
 
-export const CINASTAR_LAMP_LIT_KEY = 'cinastar_lamp_lit';
-const LEGACY_LAMP_KEY = 'cinamax_admin_lamp_lit';
-const OLD_ADMIN_LAMP_KEY = 'cinastar_admin_lamp_lit';
+export { CINASTAR_LAMP_LIT_KEY, clearLampLitState };
 
-export function clearLampLitState(): void {
-  try {
-    window.sessionStorage.removeItem(CINASTAR_LAMP_LIT_KEY);
-    window.sessionStorage.removeItem(OLD_ADMIN_LAMP_KEY);
-    window.sessionStorage.removeItem(LEGACY_LAMP_KEY);
-  } catch {
-    // ignore storage errors
-  }
-}
+const LazyThreeLampBoyScene = lazy(() =>
+  import('./ThreeLampBoyScene').then((m) => ({ default: m.ThreeLampBoyScene })),
+);
 
 interface CinematicLampIntroProps {
   onBackToStorefront?: () => void;
@@ -139,15 +135,17 @@ export const CinematicLampIntro: React.FC<CinematicLampIntroProps> = ({
 
   return (
     <div className="relative min-h-[100dvh] w-full overflow-x-hidden bg-black text-dark-on-surface flex flex-col items-center justify-between select-none">
-      {/* Fullscreen Three.js 3D Hanging Lamp + Articulated Human Boy Stage */}
+      {/* Fullscreen Three.js 3D Hanging Lamp + Official CinaStar Lamp Boy Stage (Lazy Loaded) */}
       <div className="fixed inset-0 z-0 bg-black">
-        <ThreeLampBoyScene
-          activeAnimation={isAnimating}
-          isLit={isLit}
-          prefersReducedMotion={prefersReducedMotion}
-          onPhaseChange={handlePhaseChange}
-          onAnimationComplete={handleAnimationComplete}
-        />
+        <Suspense fallback={<div className="absolute inset-0 bg-black" />}>
+          <LazyThreeLampBoyScene
+            activeAnimation={isAnimating}
+            isLit={isLit}
+            prefersReducedMotion={prefersReducedMotion}
+            onPhaseChange={handlePhaseChange}
+            onAnimationComplete={handleAnimationComplete}
+          />
+        </Suspense>
       </div>
 
       {/* Warm Golden-Yellow Screen Illumination Spread Overlay */}
@@ -200,15 +198,13 @@ export const CinematicLampIntro: React.FC<CinematicLampIntroProps> = ({
             type="button"
             onClick={handleClickStart}
             aria-label="Click to turn on the CinaStar lamp"
-            className="group relative min-w-[148px] min-h-[50px] px-8 py-3 rounded-lg bg-[#09090B]/95 border-2 border-[#F5C518] text-[#F5C518] font-display text-base sm:text-lg tracking-[0.22em] uppercase shadow-[0_0_26px_rgba(245,197,24,0.28)] hover:shadow-[0_0_38px_rgba(245,197,24,0.52)] hover:bg-[#171306] active:scale-[0.97] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C518] focus-visible:ring-offset-2 focus-visible:ring-offset-black cursor-pointer touch-manipulation"
+            className="group relative min-w-[148px] min-h-[50px] px-8 py-3 rounded-lg bg-[#09090B]/95 border-2 border-[#F5C518] text-[#F5C518] font-display text-base sm:text-lg tracking-[0.22em] uppercase shadow-[0_0_26px_rgba(245,197,24,0.32)] hover:shadow-[0_0_40px_rgba(245,197,24,0.58)] hover:bg-[#171306] active:scale-[0.97] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5C518] focus-visible:ring-offset-2 focus-visible:ring-offset-black cursor-pointer touch-manipulation"
           >
             <span className="relative z-10">[ CLICK ]</span>
-            {!prefersReducedMotion && (
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute -inset-[3px] rounded-[10px] border border-[#F5C518]/35 animate-pulse"
-              />
-            )}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-[3px] rounded-[10px] border border-[#F5C518]/30 group-hover:border-[#F5C518]/65 transition-colors duration-300"
+            />
           </button>
         </div>
       )}

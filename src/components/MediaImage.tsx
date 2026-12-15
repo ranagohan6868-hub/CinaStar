@@ -66,6 +66,7 @@ export const MediaImage: React.FC<MediaImageProps> = ({
       src={src}
       alt={alt}
       loading={loading}
+      decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setHasError(true)}
       className={className}

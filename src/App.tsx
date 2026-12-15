@@ -1,27 +1,15 @@
-import { useCallback, useEffect, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { api, setMemoryAuthToken } from './api/client';
-import { AdminAccessGate } from './components/AdminAccessGate';
-import { AdminConsole } from './components/AdminConsole';
-import { AndroidAppDownloadPage } from './components/AndroidAppDownloadPage';
-import { AuthModal, AuthModalMode } from './components/AuthModal';
-import { clearLampLitState } from './components/CinematicLampIntro';
+import type { AuthModalMode } from './components/AuthModal';
 import { CookieBanner } from './components/CookieBanner';
-import { DownloadMoviePage } from './components/DownloadMoviePage';
 import { AnnouncementBarSlot, DynamicOverlays } from './components/DynamicOverlays';
-import { LegalPages } from './components/LegalPages';
-import { MovieDetailView } from './components/MovieDetailView';
 import { NotFoundView } from './components/NotFoundView';
 import { PublicHeader } from './components/PublicHeader';
 import { PublicHomepage } from './components/PublicHomepage';
 import { SeoHead } from './components/SeoHead';
-import { SeriesDetailView } from './components/SeriesDetailView';
 import { LegalPageSlug, SiteFooter } from './components/SiteFooter';
-import { SubscriptionModal } from './components/SubscriptionModal';
-import { SupportChatWidget } from './components/SupportChatWidget';
-import { GateMode, UniversalLampLoginGate } from './components/UniversalLampLoginGate';
-import { UserPanel } from './components/UserPanel';
-import { PlayerSession, VideoPlayerModal } from './components/VideoPlayerModal';
-import { WatchMoviePage } from './components/WatchMoviePage';
+import type { GateMode } from './components/UniversalLampLoginGate';
+import type { PlayerSession } from './components/VideoPlayerModal';
 import { INITIAL_MOVIES, INITIAL_SERIES } from './data/initialCatalog';
 import { AdminSection, AppRoute, PublicNavTab, UserSection } from './types/catalog';
 import {
@@ -37,6 +25,58 @@ import {
   VideoResolution,
 } from './types/platform';
 import { trackCinaStarEvent } from './utils/analytics';
+import { clearLampLitState } from './utils/lampState';
+
+const AdminAccessGate = lazy(() =>
+  import('./components/AdminAccessGate').then((m) => ({ default: m.AdminAccessGate })),
+);
+const AdminConsole = lazy(() =>
+  import('./components/AdminConsole').then((m) => ({ default: m.AdminConsole })),
+);
+const AndroidAppDownloadPage = lazy(() =>
+  import('./components/AndroidAppDownloadPage').then((m) => ({ default: m.AndroidAppDownloadPage })),
+);
+const AuthModal = lazy(() =>
+  import('./components/AuthModal').then((m) => ({ default: m.AuthModal })),
+);
+const DownloadMoviePage = lazy(() =>
+  import('./components/DownloadMoviePage').then((m) => ({ default: m.DownloadMoviePage })),
+);
+const LegalPages = lazy(() =>
+  import('./components/LegalPages').then((m) => ({ default: m.LegalPages })),
+);
+const MovieDetailView = lazy(() =>
+  import('./components/MovieDetailView').then((m) => ({ default: m.MovieDetailView })),
+);
+const SeriesDetailView = lazy(() =>
+  import('./components/SeriesDetailView').then((m) => ({ default: m.SeriesDetailView })),
+);
+const SubscriptionModal = lazy(() =>
+  import('./components/SubscriptionModal').then((m) => ({ default: m.SubscriptionModal })),
+);
+const SupportChatWidget = lazy(() =>
+  import('./components/SupportChatWidget').then((m) => ({ default: m.SupportChatWidget })),
+);
+const UniversalLampLoginGate = lazy(() =>
+  import('./components/UniversalLampLoginGate').then((m) => ({ default: m.UniversalLampLoginGate })),
+);
+const UserPanel = lazy(() =>
+  import('./components/UserPanel').then((m) => ({ default: m.UserPanel })),
+);
+const VideoPlayerModal = lazy(() =>
+  import('./components/VideoPlayerModal').then((m) => ({ default: m.VideoPlayerModal })),
+);
+const WatchMoviePage = lazy(() =>
+  import('./components/WatchMoviePage').then((m) => ({ default: m.WatchMoviePage })),
+);
+
+const LazyRouteFallback = () => (
+  <div className="min-h-[60vh] w-full flex items-center justify-center bg-dark-surface text-dark-on-surface-variant">
+    <div className="h-8 w-8 rounded-full border-2 border-dark-primary/30 border-t-dark-primary animate-spin" />
+  </div>
+);
+
+const LazyLampFallback = () => <div className="min-h-[100dvh] w-full bg-black" />;
 
 const DEFAULT_SITE_CONFIG: PublicSiteConfig = {
   website: {
@@ -590,15 +630,19 @@ export default function App() {
             setAuthModalOpen(true);
           }}
         />
-        <AuthModal
-          open={authModalOpen}
-          initialMode={authModalMode}
-          needsAdminSetup={needsAdminSetup}
-          ownerEmail={ownerEmail}
-          currentUser={currentUser}
-          onClose={() => setAuthModalOpen(false)}
-          onAuthenticated={handleAuthenticated}
-        />
+        {authModalOpen && (
+          <Suspense fallback={null}>
+            <AuthModal
+              open={authModalOpen}
+              initialMode={authModalMode}
+              needsAdminSetup={needsAdminSetup}
+              ownerEmail={ownerEmail}
+              currentUser={currentUser}
+              onClose={() => setAuthModalOpen(false)}
+              onAuthenticated={handleAuthenticated}
+            />
+          </Suspense>
+        )}
       </div>
     );
   }
@@ -615,29 +659,35 @@ export default function App() {
           website={siteConfig.website}
           noIndex={true}
         />
-        <UniversalLampLoginGate
-          currentUser={currentUser}
-          needsAdminSetup={needsAdminSetup}
-          ownerEmail={ownerEmail}
-          requireStaff={false}
-          logoutNotice={logoutNotice}
-          resetToken={lampResetToken}
-          initialMode={loginGateMode}
-          onAuthenticated={handleAuthenticated}
-          onOpenUserPanel={() => navigate({ type: 'user', section: 'overview' })}
-          onOpenAdminPanel={() => navigate({ type: 'admin', section: 'overview' })}
-          onSwitchAccount={handleLogout}
-          onBackToStorefront={() => navigate({ type: 'public-home' })}
-        />
-        <AuthModal
-          open={authModalOpen}
-          initialMode={authModalMode}
-          needsAdminSetup={needsAdminSetup}
-          ownerEmail={ownerEmail}
-          currentUser={currentUser}
-          onClose={() => setAuthModalOpen(false)}
-          onAuthenticated={handleAuthenticated}
-        />
+        <Suspense fallback={<LazyLampFallback />}>
+          <UniversalLampLoginGate
+            currentUser={currentUser}
+            needsAdminSetup={needsAdminSetup}
+            ownerEmail={ownerEmail}
+            requireStaff={false}
+            logoutNotice={logoutNotice}
+            resetToken={lampResetToken}
+            initialMode={loginGateMode}
+            onAuthenticated={handleAuthenticated}
+            onOpenUserPanel={() => navigate({ type: 'user', section: 'overview' })}
+            onOpenAdminPanel={() => navigate({ type: 'admin', section: 'overview' })}
+            onSwitchAccount={handleLogout}
+            onBackToStorefront={() => navigate({ type: 'public-home' })}
+          />
+        </Suspense>
+        {authModalOpen && (
+          <Suspense fallback={null}>
+            <AuthModal
+              open={authModalOpen}
+              initialMode={authModalMode}
+              needsAdminSetup={needsAdminSetup}
+              ownerEmail={ownerEmail}
+              currentUser={currentUser}
+              onClose={() => setAuthModalOpen(false)}
+              onAuthenticated={handleAuthenticated}
+            />
+          </Suspense>
+        )}
       </>
     );
   }
@@ -655,19 +705,21 @@ export default function App() {
             website={siteConfig.website}
             noIndex={true}
           />
-          <UniversalLampLoginGate
-            currentUser={null}
-            needsAdminSetup={needsAdminSetup}
-            ownerEmail={ownerEmail}
-            requireStaff={false}
-            logoutNotice={logoutNotice}
-            resetToken={lampResetToken}
-            initialMode="login"
-            onAuthenticated={handleAuthenticated}
-            onOpenUserPanel={() => navigate({ type: 'user', section: 'overview' })}
-            onOpenAdminPanel={() => navigate({ type: 'admin', section: 'overview' })}
-            onBackToStorefront={() => navigate({ type: 'public-home' })}
-          />
+          <Suspense fallback={<LazyLampFallback />}>
+            <UniversalLampLoginGate
+              currentUser={null}
+              needsAdminSetup={needsAdminSetup}
+              ownerEmail={ownerEmail}
+              requireStaff={false}
+              logoutNotice={logoutNotice}
+              resetToken={lampResetToken}
+              initialMode="login"
+              onAuthenticated={handleAuthenticated}
+              onOpenUserPanel={() => navigate({ type: 'user', section: 'overview' })}
+              onOpenAdminPanel={() => navigate({ type: 'admin', section: 'overview' })}
+              onBackToStorefront={() => navigate({ type: 'public-home' })}
+            />
+          </Suspense>
         </>
       );
     }
@@ -684,44 +736,52 @@ export default function App() {
           analytics={siteConfig.analytics}
           noIndex={true}
         />
-        <UserPanel
-          section={route.section}
-          currentUser={currentUser}
-          movies={publicMovies}
-          series={series}
-          plans={siteConfig.plans}
-          currencyContext={currencyContext}
-          onCurrencyContextRefresh={loadPublicSiteConfig}
-          onChangeSection={(nextSection: UserSection) => setRoute({ type: 'user', section: nextSection })}
-          onUserUpdated={setCurrentUser}
-          onSyncWatchlists={(w, f) => {
-            setWatchlistIds(w);
-            setFollowedSeriesIds(f);
-          }}
-          onSelectMovie={(movieId) => navigate({ type: 'movie-detail', movieId })}
-          onSelectSeries={(seriesId) => navigate({ type: 'series-detail', seriesId })}
-          onPlaySession={handleStartPlayback}
-          onBackToStorefront={() => navigate({ type: 'public-home' })}
-          onOpenAdmin={() => navigate({ type: 'admin', section: 'overview' })}
-          onLogout={handleLogout}
-        />
-        <SupportChatWidget
-          currentUser={currentUser}
-          siteConfig={siteConfig}
-          onOpenWallet={() => navigate({ type: 'user', section: 'wallet' })}
-          onOpenPlans={() => setPlansModalOpen(true)}
-        />
-        <VideoPlayerModal
-          session={playerSession}
-          defaultSubtitles={currentUser.subtitlesDefault}
-          isAuthenticated={Boolean(currentUser)}
-          syncVersion={syncVersion}
-          onUpgradeRequired={() => {
-            navigate({ type: 'user', section: 'subscriptions' });
-          }}
-          onSwitchEpisode={handleSwitchEpisode}
-          onClose={() => setPlayerSession(null)}
-        />
+        <Suspense fallback={<LazyRouteFallback />}>
+          <UserPanel
+            section={route.section}
+            currentUser={currentUser}
+            movies={publicMovies}
+            series={series}
+            plans={siteConfig.plans}
+            currencyContext={currencyContext}
+            onCurrencyContextRefresh={loadPublicSiteConfig}
+            onChangeSection={(nextSection: UserSection) => setRoute({ type: 'user', section: nextSection })}
+            onUserUpdated={setCurrentUser}
+            onSyncWatchlists={(w, f) => {
+              setWatchlistIds(w);
+              setFollowedSeriesIds(f);
+            }}
+            onSelectMovie={(movieId) => navigate({ type: 'movie-detail', movieId })}
+            onSelectSeries={(seriesId) => navigate({ type: 'series-detail', seriesId })}
+            onPlaySession={handleStartPlayback}
+            onBackToStorefront={() => navigate({ type: 'public-home' })}
+            onOpenAdmin={() => navigate({ type: 'admin', section: 'overview' })}
+            onLogout={handleLogout}
+          />
+        </Suspense>
+        <Suspense fallback={null}>
+          <SupportChatWidget
+            currentUser={currentUser}
+            siteConfig={siteConfig}
+            onOpenWallet={() => navigate({ type: 'user', section: 'wallet' })}
+            onOpenPlans={() => setPlansModalOpen(true)}
+          />
+        </Suspense>
+        {playerSession && (
+          <Suspense fallback={null}>
+            <VideoPlayerModal
+              session={playerSession}
+              defaultSubtitles={currentUser.subtitlesDefault}
+              isAuthenticated={Boolean(currentUser)}
+              syncVersion={syncVersion}
+              onUpgradeRequired={() => {
+                navigate({ type: 'user', section: 'subscriptions' });
+              }}
+              onSwitchEpisode={handleSwitchEpisode}
+              onClose={() => setPlayerSession(null)}
+            />
+          </Suspense>
+        )}
       </>
     );
   }
@@ -742,28 +802,34 @@ export default function App() {
             analytics={siteConfig.analytics}
             noIndex={true}
           />
-          <AdminAccessGate
-            currentUser={currentUser}
-            needsAdminSetup={needsAdminSetup}
-            ownerEmail={ownerEmail}
-            onOpenSignIn={(mode) => {
-              setAuthModalMode(mode);
-              setAuthModalOpen(true);
-            }}
-            onAuthenticated={handleAuthenticated}
-            onOpenUserPanel={() => navigate({ type: 'user', section: 'overview' })}
-            onSwitchAccount={handleLogout}
-            onBackToStorefront={() => navigate({ type: 'public-home' })}
-          />
-          <AuthModal
-            open={authModalOpen}
-            initialMode={authModalMode}
-            needsAdminSetup={needsAdminSetup}
-            ownerEmail={ownerEmail}
-            currentUser={currentUser}
-            onClose={() => setAuthModalOpen(false)}
-            onAuthenticated={handleAuthenticated}
-          />
+          <Suspense fallback={<LazyLampFallback />}>
+            <AdminAccessGate
+              currentUser={currentUser}
+              needsAdminSetup={needsAdminSetup}
+              ownerEmail={ownerEmail}
+              onOpenSignIn={(mode) => {
+                setAuthModalMode(mode);
+                setAuthModalOpen(true);
+              }}
+              onAuthenticated={handleAuthenticated}
+              onOpenUserPanel={() => navigate({ type: 'user', section: 'overview' })}
+              onSwitchAccount={handleLogout}
+              onBackToStorefront={() => navigate({ type: 'public-home' })}
+            />
+          </Suspense>
+          {authModalOpen && (
+            <Suspense fallback={null}>
+              <AuthModal
+                open={authModalOpen}
+                initialMode={authModalMode}
+                needsAdminSetup={needsAdminSetup}
+                ownerEmail={ownerEmail}
+                currentUser={currentUser}
+                onClose={() => setAuthModalOpen(false)}
+                onAuthenticated={handleAuthenticated}
+              />
+            </Suspense>
+          )}
         </>
       );
     }
@@ -781,22 +847,24 @@ export default function App() {
           analytics={siteConfig.analytics}
           noIndex={true}
         />
-        <AdminConsole
-          section={route.section}
-          currentAdmin={currentUser}
-          movies={movies}
-          series={series}
-          initialMovieId={adminSelectedMovieId}
-          initialSeriesId={adminSelectedSeriesId}
-          onChangeSection={(nextSection: AdminSection) => setRoute({ type: 'admin', section: nextSection })}
-          onMoviesChanged={setMovies}
-          onSeriesChanged={setSeries}
-          onSiteConfigChanged={loadPublicSiteConfig}
-          onViewPublicSite={() => navigate({ type: 'public-home' })}
-          onPreviewMovie={(slug) => navigate({ type: 'movie-detail', movieId: slug })}
-          onOpenUserPanel={() => navigate({ type: 'user', section: 'overview' })}
-          onLogout={handleLogout}
-        />
+        <Suspense fallback={<LazyRouteFallback />}>
+          <AdminConsole
+            section={route.section}
+            currentAdmin={currentUser}
+            movies={movies}
+            series={series}
+            initialMovieId={adminSelectedMovieId}
+            initialSeriesId={adminSelectedSeriesId}
+            onChangeSection={(nextSection: AdminSection) => setRoute({ type: 'admin', section: nextSection })}
+            onMoviesChanged={setMovies}
+            onSeriesChanged={setSeries}
+            onSiteConfigChanged={loadPublicSiteConfig}
+            onViewPublicSite={() => navigate({ type: 'public-home' })}
+            onPreviewMovie={(slug) => navigate({ type: 'movie-detail', movieId: slug })}
+            onOpenUserPanel={() => navigate({ type: 'user', section: 'overview' })}
+            onLogout={handleLogout}
+          />
+        </Suspense>
       </>
     );
   }
@@ -1061,104 +1129,116 @@ export default function App() {
           onGoHome={() => navigate({ type: 'public-home' })}
         />
       ) : route.type === 'watch' ? (
-        <WatchMoviePage
-          slug={route.movieId}
-          targetType={route.targetType || 'movie'}
-          episodeCode={route.episodeCode}
-          initialResolution={route.resolution || null}
-          movies={isStaff ? movies : publicMovies}
-          series={series}
-          authUser={currentUser}
-          syncVersion={syncVersion}
-          onRequireAuth={() => {
-            setAuthModalMode('login');
-            setAuthModalOpen(true);
-          }}
-          onOpenPlans={() => setPlansModalOpen(true)}
-          onNavigate={navigate}
-          onSwitchEpisode={(epCode) =>
-            navigate({
-              type: 'watch',
-              movieId: route.movieId,
-              targetType: 'series',
-              episodeCode: epCode,
-            })
-          }
-        />
+        <Suspense fallback={<LazyRouteFallback />}>
+          <WatchMoviePage
+            slug={route.movieId}
+            targetType={route.targetType || 'movie'}
+            episodeCode={route.episodeCode}
+            initialResolution={route.resolution || null}
+            movies={isStaff ? movies : publicMovies}
+            series={series}
+            authUser={currentUser}
+            syncVersion={syncVersion}
+            onRequireAuth={() => {
+              setAuthModalMode('login');
+              setAuthModalOpen(true);
+            }}
+            onOpenPlans={() => setPlansModalOpen(true)}
+            onNavigate={navigate}
+            onSwitchEpisode={(epCode) =>
+              navigate({
+                type: 'watch',
+                movieId: route.movieId,
+                targetType: 'series',
+                episodeCode: epCode,
+              })
+            }
+          />
+        </Suspense>
       ) : route.type === 'download' ? (
-        <DownloadMoviePage
-          slug={route.movieId}
-          targetType={route.targetType || 'movie'}
-          episodeCode={route.episodeCode}
-          movies={isStaff ? movies : publicMovies}
-          series={series}
-          authUser={currentUser}
-          syncVersion={syncVersion}
-          onRequireAuth={() => {
-            setAuthModalMode('login');
-            setAuthModalOpen(true);
-          }}
-          onOpenPlans={() => setPlansModalOpen(true)}
-          onNavigate={navigate}
-        />
+        <Suspense fallback={<LazyRouteFallback />}>
+          <DownloadMoviePage
+            slug={route.movieId}
+            targetType={route.targetType || 'movie'}
+            episodeCode={route.episodeCode}
+            movies={isStaff ? movies : publicMovies}
+            series={series}
+            authUser={currentUser}
+            syncVersion={syncVersion}
+            onRequireAuth={() => {
+              setAuthModalMode('login');
+              setAuthModalOpen(true);
+            }}
+            onOpenPlans={() => setPlansModalOpen(true)}
+            onNavigate={navigate}
+          />
+        </Suspense>
       ) : route.type === 'android-app' ? (
-        <AndroidAppDownloadPage
-          website={siteConfig.website}
-          onBrowseMovies={() => navigate({ type: 'public-movies' })}
-          onBackHome={() => navigate({ type: 'public-home' })}
-          onOpenPlans={(offer) => {
-            setSelectedOfferForModal(offer?.id || null);
-            setPlansModalOpen(true);
-          }}
-        />
+        <Suspense fallback={<LazyRouteFallback />}>
+          <AndroidAppDownloadPage
+            website={siteConfig.website}
+            onBrowseMovies={() => navigate({ type: 'public-movies' })}
+            onBackHome={() => navigate({ type: 'public-home' })}
+            onOpenPlans={(offer) => {
+              setSelectedOfferForModal(offer?.id || null);
+              setPlansModalOpen(true);
+            }}
+          />
+        </Suspense>
       ) : route.type === 'legal' ? (
-        <LegalPages
-          page={route.page}
-          website={siteConfig.website}
-          currentUser={currentUser}
-          onChangePage={(page) => navigate({ type: 'legal', page })}
-          onBackHome={() => navigate({ type: 'public-home' })}
-        />
+        <Suspense fallback={<LazyRouteFallback />}>
+          <LegalPages
+            page={route.page}
+            website={siteConfig.website}
+            currentUser={currentUser}
+            onChangePage={(page) => navigate({ type: 'legal', page })}
+            onBackHome={() => navigate({ type: 'public-home' })}
+          />
+        </Suspense>
       ) : route.type === 'movie-detail' && activeMovie ? (
-        <MovieDetailView
-          movie={activeMovie}
-          allMovies={publicMovies}
-          allSeries={series}
-          watchlistIds={watchlistIds}
-          followedSeriesIds={followedSeriesIds}
-          detailAdSlot={siteConfig.ads.find((a) => a.slotKey === 'detail_sidebar')}
-          isPremiumViewer={isPremiumViewer}
-          isAuthenticated={Boolean(currentUser)}
-          syncVersion={syncVersion}
-          isPreviewMode={isMoviePreviewMode}
-          onRequireAuth={() => {
-            setAuthModalMode('login');
-            setAuthModalOpen(true);
-          }}
-          onOpenPlans={() => setPlansModalOpen(true)}
-          onToggleWatchlist={handleToggleWatchlist}
-          onSelectMovie={(movieId) => navigate({ type: 'movie-detail', movieId })}
-          onSelectSeries={(seriesId) => navigate({ type: 'series-detail', seriesId })}
-          onPlaySession={handleStartPlayback}
-        />
+        <Suspense fallback={<LazyRouteFallback />}>
+          <MovieDetailView
+            movie={activeMovie}
+            allMovies={publicMovies}
+            allSeries={series}
+            watchlistIds={watchlistIds}
+            followedSeriesIds={followedSeriesIds}
+            detailAdSlot={siteConfig.ads.find((a) => a.slotKey === 'detail_sidebar')}
+            isPremiumViewer={isPremiumViewer}
+            isAuthenticated={Boolean(currentUser)}
+            syncVersion={syncVersion}
+            isPreviewMode={isMoviePreviewMode}
+            onRequireAuth={() => {
+              setAuthModalMode('login');
+              setAuthModalOpen(true);
+            }}
+            onOpenPlans={() => setPlansModalOpen(true)}
+            onToggleWatchlist={handleToggleWatchlist}
+            onSelectMovie={(movieId) => navigate({ type: 'movie-detail', movieId })}
+            onSelectSeries={(seriesId) => navigate({ type: 'series-detail', seriesId })}
+            onPlaySession={handleStartPlayback}
+          />
+        </Suspense>
       ) : route.type === 'series-detail' && activeSeries ? (
-        <SeriesDetailView
-          series={activeSeries}
-          allSeries={series}
-          followedSeriesIds={followedSeriesIds}
-          episodesAdSlot={siteConfig.ads.find((a) => a.slotKey === 'series_below_episodes')}
-          isPremiumViewer={isPremiumViewer}
-          isAuthenticated={Boolean(currentUser)}
-          syncVersion={syncVersion}
-          onRequireAuth={() => {
-            setAuthModalMode('login');
-            setAuthModalOpen(true);
-          }}
-          onOpenPlans={() => setPlansModalOpen(true)}
-          onToggleFollow={handleToggleFollowSeries}
-          onSelectSeries={(seriesId) => navigate({ type: 'series-detail', seriesId })}
-          onPlaySession={handleStartPlayback}
-        />
+        <Suspense fallback={<LazyRouteFallback />}>
+          <SeriesDetailView
+            series={activeSeries}
+            allSeries={series}
+            followedSeriesIds={followedSeriesIds}
+            episodesAdSlot={siteConfig.ads.find((a) => a.slotKey === 'series_below_episodes')}
+            isPremiumViewer={isPremiumViewer}
+            isAuthenticated={Boolean(currentUser)}
+            syncVersion={syncVersion}
+            onRequireAuth={() => {
+              setAuthModalMode('login');
+              setAuthModalOpen(true);
+            }}
+            onOpenPlans={() => setPlansModalOpen(true)}
+            onToggleFollow={handleToggleFollowSeries}
+            onSelectSeries={(seriesId) => navigate({ type: 'series-detail', seriesId })}
+            onPlaySession={handleStartPlayback}
+          />
+        </Suspense>
       ) : (
         <PublicHomepage
           activeTab={activeNavTab}
@@ -1223,67 +1303,81 @@ export default function App() {
         onDisclaimerAccepted={() => void loadPublicSiteConfig()}
       />
 
-      <VideoPlayerModal
-        session={playerSession}
-        defaultSubtitles={currentUser?.subtitlesDefault ?? true}
-        isAuthenticated={Boolean(currentUser)}
-        syncVersion={syncVersion}
-        onUpgradeRequired={() => {
-          if (!currentUser) {
-            setAuthModalMode('login');
-            setAuthModalOpen(true);
-          } else {
-            setPlansModalOpen(true);
-          }
-        }}
-        onSwitchEpisode={handleSwitchEpisode}
-        onClose={() => setPlayerSession(null)}
-      />
+      {playerSession && (
+        <Suspense fallback={null}>
+          <VideoPlayerModal
+            session={playerSession}
+            defaultSubtitles={currentUser?.subtitlesDefault ?? true}
+            isAuthenticated={Boolean(currentUser)}
+            syncVersion={syncVersion}
+            onUpgradeRequired={() => {
+              if (!currentUser) {
+                setAuthModalMode('login');
+                setAuthModalOpen(true);
+              } else {
+                setPlansModalOpen(true);
+              }
+            }}
+            onSwitchEpisode={handleSwitchEpisode}
+            onClose={() => setPlayerSession(null)}
+          />
+        </Suspense>
+      )}
 
-      <AuthModal
-        open={authModalOpen}
-        initialMode={authModalMode}
-        needsAdminSetup={needsAdminSetup}
-        ownerEmail={ownerEmail}
-        currentUser={currentUser}
-        onClose={() => setAuthModalOpen(false)}
-        onAuthenticated={handleAuthenticated}
-      />
+      {authModalOpen && (
+        <Suspense fallback={null}>
+          <AuthModal
+            open={authModalOpen}
+            initialMode={authModalMode}
+            needsAdminSetup={needsAdminSetup}
+            ownerEmail={ownerEmail}
+            currentUser={currentUser}
+            onClose={() => setAuthModalOpen(false)}
+            onAuthenticated={handleAuthenticated}
+          />
+        </Suspense>
+      )}
 
-      <SubscriptionModal
-        open={plansModalOpen}
-        plans={siteConfig.plans}
-        offers={siteConfig.offers || []}
-        serverNow={siteConfig.serverNow}
-        currentUser={currentUser}
-        currencyContext={currencyContext}
-        initialOfferId={selectedOfferForModal}
-        onClose={() => setPlansModalOpen(false)}
-        onRequireAuth={() => {
-          setPlansModalOpen(false);
-          openUniversalLogin('login');
-        }}
-        onOpenWalletTopUp={() => {
-          setPlansModalOpen(false);
-          navigate({ type: 'user', section: 'wallet' });
-        }}
-        onUserUpdated={setCurrentUser}
-        onOffersRefresh={loadPublicSiteConfig}
-      />
+      {plansModalOpen && (
+        <Suspense fallback={null}>
+          <SubscriptionModal
+            open={plansModalOpen}
+            plans={siteConfig.plans}
+            offers={siteConfig.offers || []}
+            serverNow={siteConfig.serverNow}
+            currentUser={currentUser}
+            currencyContext={currencyContext}
+            initialOfferId={selectedOfferForModal}
+            onClose={() => setPlansModalOpen(false)}
+            onRequireAuth={() => {
+              setPlansModalOpen(false);
+              openUniversalLogin('login');
+            }}
+            onOpenWalletTopUp={() => {
+              setPlansModalOpen(false);
+              navigate({ type: 'user', section: 'wallet' });
+            }}
+            onUserUpdated={setCurrentUser}
+            onOffersRefresh={loadPublicSiteConfig}
+          />
+        </Suspense>
+      )}
 
-      <SupportChatWidget
-        currentUser={currentUser}
-        siteConfig={siteConfig}
-        onOpenWallet={() => {
-          if (!currentUser) {
-            setAuthModalMode('login');
-            setAuthModalOpen(true);
-          } else {
-            navigate({ type: 'user', section: 'wallet' });
-          }
-        }}
-        onOpenPlans={() => setPlansModalOpen(true)}
-      />
+      <Suspense fallback={null}>
+        <SupportChatWidget
+          currentUser={currentUser}
+          siteConfig={siteConfig}
+          onOpenWallet={() => {
+            if (!currentUser) {
+              setAuthModalMode('login');
+              setAuthModalOpen(true);
+            } else {
+              navigate({ type: 'user', section: 'wallet' });
+            }
+          }}
+          onOpenPlans={() => setPlansModalOpen(true)}
+        />
+      </Suspense>
     </div>
   );
 }

@@ -33,6 +33,21 @@ export default defineConfig(() => {
         '@': path.resolve(__dirname, '.'),
       },
     },
+    build: {
+      chunkSizeWarningLimit: 900,
+      rollupOptions: {
+        output: {
+          manualChunks(id) {
+            if (!id.includes('node_modules')) return;
+            if (id.includes('/three/')) return 'three-vendor';
+            if (id.includes('/hls.js/') || id.includes('/dashjs/')) return 'player-vendor';
+            if (id.includes('/qrcode/')) return 'qr-vendor';
+            if (id.includes('/lucide-react/') || id.includes('/motion/')) return 'ui-vendor';
+            if (id.includes('/react-dom/') || id.includes('/react/')) return 'react-vendor';
+          },
+        },
+      },
+    },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
