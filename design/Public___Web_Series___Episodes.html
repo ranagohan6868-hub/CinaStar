@@ -1,0 +1,356 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kashi Chronicles — Web Series | CinaMax</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="38f2e25b056f0287===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-cyan': '#0EA5E9',
+        'accent-gold': '#F5C518',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#271400',
+        'light-primary': '#006591',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0EA5E9',
+        'light-on-primary-container': '#003751',
+        'light-secondary': '#3C627D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B8DFFE',
+        'light-on-secondary-container': '#3D637D',
+        'light-tertiary': '#8A5100',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#DE8712',
+        'light-on-tertiary-container': '#4D2B00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#131B2E',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D2D9F4',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FF',
+        'light-surface-container': '#EAEDFF',
+        'light-surface-container-high': '#E2E7FF',
+        'light-surface-container-highest': '#DAE2FD',
+        'light-on-surface': '#131B2E',
+        'light-surface-variant': '#DAE4EE',
+        'light-on-surface-variant': '#3E4850',
+        'light-outline': '#6E7881',
+        'light-outline-variant': '#BEC8D2',
+        'light-inverse-surface': '#283044',
+        'light-inverse-on-surface': '#EEF0FF',
+        'light-inverse-primary': '#89CEFF',
+        'dark-primary': '#89CEFF',
+        'dark-on-primary': '#00344D',
+        'dark-primary-container': '#0EA5E9',
+        'dark-on-primary-container': '#003751',
+        'dark-secondary': '#A5CBE9',
+        'dark-on-secondary': '#04344C',
+        'dark-secondary-container': '#234B64',
+        'dark-on-secondary-container': '#94BAD7',
+        'dark-tertiary': '#FFB86E',
+        'dark-on-tertiary': '#492900',
+        'dark-tertiary-container': '#DE8712',
+        'dark-on-tertiary-container': '#4D2B00',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B1326',
+        'dark-on-background': '#DAE2FD',
+        'dark-surface': '#0B1326',
+        'dark-surface-dim': '#0B1326',
+        'dark-surface-bright': '#31394D',
+        'dark-surface-container-lowest': '#060E20',
+        'dark-surface-container-low': '#131B2E',
+        'dark-surface-container': '#171F33',
+        'dark-surface-container-high': '#222A3D',
+        'dark-surface-container-highest': '#2D3449',
+        'dark-on-surface': '#DAE2FD',
+        'dark-surface-variant': '#3E4850',
+        'dark-on-surface-variant': '#BEC8D2',
+        'dark-outline': '#88929B',
+        'dark-outline-variant': '#3E4850',
+        'dark-inverse-surface': '#DAE2FD',
+        'dark-inverse-on-surface': '#283044',
+        'dark-inverse-primary': '#006591',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Spline Sans Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'poster-hover': '200ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'poster-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'poster-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;family=Alata&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-primary-container selection:text-dark-on-primary-container">
+
+  <div class="min-h-screen flex flex-col">
+    <!-- Public Storefront Header (exact shell parity) -->
+    <header class="sticky top-0 z-30 bg-dark-surface/95 border-b border-dark-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-xl">
+          <a href="#home" class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded bg-dark-primary-container text-dark-on-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">movie_filter</span>
+            </div>
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">CinaMax</span>
+          </a>
+
+          <nav aria-label="Primary catalog" class="hidden md:flex items-center gap-gutter-lg">
+            <a href="#home" class="font-body text-body-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">Home</a>
+            <a href="#movies" class="font-body text-body-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">Movies</a>
+            <a href="#series" aria-current="page" class="font-label text-label-lg text-dark-primary">Web Series</a>
+            <a href="#categories" class="font-body text-body-md text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">Categories</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="relative hidden sm:flex items-center w-64">
+            <span class="material-symbols-outlined absolute left-3 text-dark-on-surface-variant text-title-md pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search movies, series..." aria-label="Search catalog" class="w-full rounded bg-dark-surface-container-lowest border border-dark-outline-variant pl-9 pr-3 py-1.5 text-body-sm text-dark-on-surface placeholder:text-dark-on-surface-variant/70 focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none transition-colors duration-state-change">
+          </div>
+          <a href="#admin" class="inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant hover:border-dark-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Admin</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-gutter-xl pb-section">
+      <!-- Series Hero Backdrop -->
+      <section class="relative bg-dark-surface-container-lowest border-b border-dark-outline-variant overflow-hidden">
+        <div class="absolute inset-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDbeVUHMTmlsmT-walhO_SQMvzQXdBDCAhIgDZfye0xAeSNqpud3yIChTMvAiv8rOFvEJGClvYSSw5yU-mT6Q4x-_BPodkLC5p0LPBZsX2BBM95B5WhxOYTgN5_V9o7OJZWYaJULcN8fDZ1IquP-BQNaO3UnOInvYkfJtMqgjgqGH9GLdgPlABK8qv-lGSoiuIK92NCmylBOm71wdaI4SPOpprCCEWbNcSlLYWJf8uRVTtz2qV9sMEzmOZb" alt="Kashi Chronicles series backdrop" class="w-full h-full object-cover opacity-35" data-stitch-original-src="bc69689910d1eaed===../../images/midnight_backdrop.jpg">
+          <div class="absolute inset-0 bg-gradient-to-t from-dark-surface via-dark-surface/80 to-dark-surface/30"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-gutter-lg py-section grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-end">
+          <div class="md:col-span-4 lg:col-span-3">
+            <div class="aspect-[2/3] rounded-md bg-dark-surface-container border border-dark-outline-variant overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA5ODevlTTfmu5zBDDZ5TpnzKSK4NV1T_6d2tCxkhEo43W0Wffy7UdSYyaA-vl4H7Kl4WCOAaun4oo5nWL3Np7EKD63E15Z14rBu-7t2Th9McrYkInlxDbT9aQ9n84xmhLO0Vt2YkpUvm5OuIfYfT6nSRyAZXFY4Ymch_lj2jylM5Jit376Z6an4mPiVlDAvk5flBIvD3k2Js4_W5pupxsNFpQnGwtOkHBef46V0gc5UC2lR-GoVDTrJA" alt="Kashi Chronicles official series poster" class="w-full h-full object-cover" data-stitch-original-src="6e4002a54b5aac34===../../images/midnight_poster.jpg">
+            </div>
+          </div>
+
+          <div class="md:col-span-8 lg:col-span-9 flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span data-design-text-token="label-md" class="px-2 py-0.5 rounded-sm bg-dark-primary-container text-dark-on-primary-container font-label text-label-md">Web Series</span>
+              <span data-design-text-token="label-md" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-dark-surface-container-lowest/90 text-dark-on-surface border border-dark-outline-variant font-label text-label-md tabular-nums">
+                <span class="material-symbols-outlined text-label-md text-accent-gold" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                8.4 IMDb
+              </span>
+              <span data-design-text-token="label-md" class="px-2 py-0.5 rounded-sm bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-md tabular-nums">2 Seasons · 16 Episodes</span>
+              <span data-design-text-token="label-md" class="px-2 py-0.5 rounded-sm bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-md">1080p FHD</span>
+            </div>
+
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-dark-on-surface text-balance">Kashi Chronicles</h1>
+
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-variant max-w-prose text-pretty">
+              An investigative archivist uncovers a century-old cipher linking Varanasi&#39;s riverfront temples to modern-day art smuggling syndicates.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-dark-primary text-dark-on-primary font-label hover:bg-dark-primary-container hover:text-dark-on-primary-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+                <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+                <span data-design-text-token="label-lg" class="text-label-lg">Play S02 · E01</span>
+              </button>
+
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant font-label hover:border-dark-primary hover:text-dark-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bookmark_add</span>
+                <span data-design-text-token="label-lg" class="text-label-lg">Follow Series</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Season Selector & Episodes -->
+      <section class="max-w-7xl w-full mx-auto px-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Seasons &amp; Episodes</h2>
+
+          <div role="tablist" aria-label="Select season" class="inline-flex bg-dark-surface-container p-1 rounded-md border border-dark-outline-variant gap-1">
+            <button id="btn-s2" role="tab" aria-selected="true" aria-controls="panel-s2" type="button" class="px-gutter-md py-1.5 rounded bg-dark-primary text-dark-on-primary font-label text-label-md transition-colors duration-state-change">Season 02</button>
+            <button id="btn-s1" role="tab" aria-selected="false" aria-controls="panel-s1" type="button" class="px-gutter-md py-1.5 rounded text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-md transition-colors duration-state-change">Season 01</button>
+          </div>
+        </div>
+
+        <!-- Season 02 Panel (Active) -->
+        <div id="panel-s2" role="tabpanel" aria-labelledby="btn-s2" class="flex flex-col gap-gutter-lg">
+          <!-- Season Promotional Banner -->
+          <div class="bg-dark-surface-container rounded-md border border-dark-outline-variant overflow-hidden grid grid-cols-1 md:grid-cols-12 items-center">
+            <div class="md:col-span-5 aspect-video bg-dark-surface-container-lowest">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDbeVUHMTmlsmT-walhO_SQMvzQXdBDCAhIgDZfye0xAeSNqpud3yIChTMvAiv8rOFvEJGClvYSSw5yU-mT6Q4x-_BPodkLC5p0LPBZsX2BBM95B5WhxOYTgN5_V9o7OJZWYaJULcN8fDZ1IquP-BQNaO3UnOInvYkfJtMqgjgqGH9GLdgPlABK8qv-lGSoiuIK92NCmylBOm71wdaI4SPOpprCCEWbNcSlLYWJf8uRVTtz2qV9sMEzmOZb" loading="lazy" alt="Season 02 promotional banner" class="w-full h-full object-cover" data-stitch-original-src="bc69689910d1eaed===../../images/midnight_backdrop.jpg">
+            </div>
+            <div class="md:col-span-7 p-gutter-lg flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-dark-primary">Season 02 Promotional Spotlight</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">The Riverfront Cipher Returns</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                Eight new episodes shot on location across Varanasi and Mumbai. Stream in 1080p FHD with multi-language subtitles.
+              </p>
+            </div>
+          </div>
+
+          <!-- Episode Thumbnails Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+            <a href="#s02e01" class="group h-full bg-dark-surface-container rounded-md border border-dark-outline-variant overflow-hidden hover:border-dark-primary transition-colors duration-poster-hover flex flex-col">
+              <div class="relative aspect-video bg-dark-surface-container-lowest overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDD4RGIqIZQtQ4v9gW2itgipbeAeYYkl3D6Ug9q6GBRBf2qRk-_S5qKqdb76TBOGiyniNZN6ih6JfTYIUIXQLNc38j3vzJnM5gacCM6DLhe2t9R-WUju2e59kdaUaSTLfj6KQh7LfsvvBFsFjbdiVWNq4LrHQZ8KKWqdPUBNQPCpaAIu56Wy1fH51RLc62O9FC4WfT2Ly9ki1bRBP_FFGZD2eUCj0e_nA7l-RQgb5AxDLzIrVRtYzRb0A" loading="lazy" alt="Episode 1 thumbnail" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-poster-hover ease-poster-hover" data-stitch-original-src="091b5764f744be72===../../images/gallery_still_1.jpg">
+                <span data-design-text-token="label-md" class="absolute bottom-2 left-2 px-1.5 py-0.5 rounded-sm bg-dark-surface-container-lowest/90 text-dark-primary border border-dark-outline-variant font-label text-label-md">S02 · E01</span>
+                <span data-design-text-token="label-md" class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded-sm bg-dark-surface-container-lowest/90 text-dark-on-surface border border-dark-outline-variant font-label text-label-md tabular-nums">52m</span>
+              </div>
+              <div class="p-gutter-md flex flex-col gap-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface group-hover:text-dark-primary transition-colors">1. The Encrypted Ledger</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant line-clamp-2">Meera decodes the first brass plate recovered from the submerged ghat.</p>
+              </div>
+            </a>
+
+            <a href="#s02e02" class="group h-full bg-dark-surface-container rounded-md border border-dark-outline-variant overflow-hidden hover:border-dark-primary transition-colors duration-poster-hover flex flex-col">
+              <div class="relative aspect-video bg-dark-surface-container-lowest overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAv5JFxDaE9xBMZv6NecyuP_3ToQDtZeEaog_Q-edD1rDT3e4L6NFfw-riiVSQ9fZLYh1E1Ik3-eoc1SvQ9yhVDT4IKzu4S6aBMFX3N0-ILzkpB1rQ-BXdI2dNNxy5RWCWoeUcS0KsV5dJFM6Y62ZGOkr_Sj08sWu39Rbd8YaM97uElgIgvuY8eC7_ajwWOUdC5N273hPv2MTnH8fyf9vKUn7E5yk_-ISSDKx2ONpYh5_3KUOlkBJjHwA" loading="lazy" alt="Episode 2 thumbnail" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-poster-hover ease-poster-hover" data-stitch-original-src="8f5823802f723105===../../images/gallery_still_2.jpg">
+                <span data-design-text-token="label-md" class="absolute bottom-2 left-2 px-1.5 py-0.5 rounded-sm bg-dark-surface-container-lowest/90 text-dark-primary border border-dark-outline-variant font-label text-label-md">S02 · E02</span>
+                <span data-design-text-token="label-md" class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded-sm bg-dark-surface-container-lowest/90 text-dark-on-surface border border-dark-outline-variant font-label text-label-md tabular-nums">48m</span>
+              </div>
+              <div class="p-gutter-md flex flex-col gap-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface group-hover:text-dark-primary transition-colors">2. Monsoon Crossing</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant line-clamp-2">A rooftop pursuit in Mumbai reveals an unexpected auction house insider.</p>
+              </div>
+            </a>
+
+            <a href="#s02e03" class="group h-full bg-dark-surface-container rounded-md border border-dark-outline-variant overflow-hidden hover:border-dark-primary transition-colors duration-poster-hover flex flex-col">
+              <div class="relative aspect-video bg-dark-surface-container-lowest overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDbeVUHMTmlsmT-walhO_SQMvzQXdBDCAhIgDZfye0xAeSNqpud3yIChTMvAiv8rOFvEJGClvYSSw5yU-mT6Q4x-_BPodkLC5p0LPBZsX2BBM95B5WhxOYTgN5_V9o7OJZWYaJULcN8fDZ1IquP-BQNaO3UnOInvYkfJtMqgjgqGH9GLdgPlABK8qv-lGSoiuIK92NCmylBOm71wdaI4SPOpprCCEWbNcSlLYWJf8uRVTtz2qV9sMEzmOZb" loading="lazy" alt="Episode 3 thumbnail" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-poster-hover ease-poster-hover" data-stitch-original-src="bc69689910d1eaed===../../images/midnight_backdrop.jpg">
+                <span data-design-text-token="label-md" class="absolute bottom-2 left-2 px-1.5 py-0.5 rounded-sm bg-dark-surface-container-lowest/90 text-dark-primary border border-dark-outline-variant font-label text-label-md">S02 · E03</span>
+                <span data-design-text-token="label-md" class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded-sm bg-dark-surface-container-lowest/90 text-dark-on-surface border border-dark-outline-variant font-label text-label-md tabular-nums">50m</span>
+              </div>
+              <div class="p-gutter-md flex flex-col gap-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface group-hover:text-dark-primary transition-colors">3. Harbor Vault</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant line-clamp-2">Time runs out as the syndicate prepares to ship the stolen artifacts offshore.</p>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Season 01 Panel (Hidden by default) -->
+        <div id="panel-s1" role="tabpanel" aria-labelledby="btn-s1" class="hidden flex-col gap-gutter-md">
+          <div class="bg-dark-surface-container rounded-md border border-dark-outline-variant p-gutter-lg">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Season 01 — 8 Episodes Available</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">All Season 1 episodes are archived in 1080p FHD with verified thumbnails.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var btnS2 = document.getElementById('btn-s2');
+      var btnS1 = document.getElementById('btn-s1');
+      var panelS2 = document.getElementById('panel-s2');
+      var panelS1 = document.getElementById('panel-s1');
+
+      function selectSeason(activeBtn, inactiveBtn, showPanel, hidePanel) {
+        activeBtn.setAttribute('aria-selected', 'true');
+        inactiveBtn.setAttribute('aria-selected', 'false');
+        activeBtn.classList.add('bg-dark-primary', 'text-dark-on-primary');
+        activeBtn.classList.remove('text-dark-on-surface-variant');
+        inactiveBtn.classList.remove('bg-dark-primary', 'text-dark-on-primary');
+        inactiveBtn.classList.add('text-dark-on-surface-variant');
+        showPanel.classList.remove('hidden');
+        showPanel.classList.add('flex');
+        hidePanel.classList.add('hidden');
+        hidePanel.classList.remove('flex');
+      }
+
+      if (btnS2 && btnS1 && panelS2 && panelS1) {
+        btnS2.addEventListener('click', function () {
+          selectSeason(btnS2, btnS1, panelS2, panelS1);
+        });
+        btnS1.addEventListener('click', function () {
+          selectSeason(btnS1, btnS2, panelS1, panelS2);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

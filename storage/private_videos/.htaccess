@@ -1,0 +1,7 @@
+# Deny direct HTTP access to raw private video masters; stream/download via authenticated signed endpoints only
+<IfModule mod_authz_core.c>
+  Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+  Deny from all
+</IfModule>

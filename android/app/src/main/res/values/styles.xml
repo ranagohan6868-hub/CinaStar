@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.CinaStar" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/cinastar_obsidian</item>
+        <item name="android:statusBarColor">@color/cinastar_obsidian</item>
+        <item name="android:navigationBarColor">@color/cinastar_obsidian</item>
+        <item name="colorPrimary">@color/cinastar_gold</item>
+    </style>
+
+    <style name="Theme.CinaStar.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/cinastar_obsidian</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_logo</item>
+        <item name="postSplashScreenTheme">@style/Theme.CinaStar</item>
+    </style>
+</resources>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="csGlow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#F5C518" stop-opacity="0.35" />
+      <stop offset="65%" stop-color="#F5C518" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="csGold" x1="128" y1="96" x2="384" y2="416" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE57F" />
+      <stop offset="50%" stop-color="#F5C518" />
+      <stop offset="100%" stop-color="#D97706" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#09090B" />
+  <rect width="512" height="512" rx="112" fill="url(#csGlow)" />
+  <rect x="16" y="16" width="480" height="480" rx="98" stroke="#F5C518" stroke-opacity="0.35" stroke-width="4" />
+  <circle cx="256" cy="256" r="158" stroke="#F5C518" stroke-opacity="0.28" stroke-width="6" stroke-dasharray="22 14" />
+  <path d="M256 96L294 218L416 256L294 294L256 416L218 294L96 256L218 218L256 96Z" fill="url(#csGold)" />
+  <polygon points="236,220 296,256 236,292" fill="#09090B" />
+</svg>

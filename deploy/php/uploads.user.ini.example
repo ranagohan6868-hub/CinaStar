@@ -1,0 +1,11 @@
+; CinaMax PHP 8.2+ Upload Tuning (.user.ini or php.ini include for Apache/cPanel/Hostinger/XAMPP)
+; Note: CinaMax uses chunked video uploads (default 4 MB per chunk), so even shared hosting limits
+; of 64M-128M allow multi-gigabyte video uploads without increasing memory_limit linearly.
+
+file_uploads = On
+upload_max_filesize = 64M
+post_max_size = 72M
+max_execution_time = 300
+max_input_time = 300
+memory_limit = 256M
+max_file_uploads = 20

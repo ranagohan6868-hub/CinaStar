@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CinaStar</string>
+    <string name="title_activity_main">CinaStar</string>
+    <string name="package_name">studio.cinastar.app</string>
+    <string name="custom_url_scheme">cinastar</string>
+    <string name="cinastar_server_url">https://cinastar.studio</string>
+</resources>

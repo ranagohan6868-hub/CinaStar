@@ -1,0 +1,18 @@
+# Systemd Service Example for CinaMax Node.js Full-Stack Runtime (VPS / Dedicated / Cloud)
+[Unit]
+Description=CinaMax Cinema Platform (Express + Vite Static Dist)
+After=network.target mysql.service
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/var/www/cinamax
+Environment=NODE_ENV=production
+EnvironmentFile=/var/www/cinamax/.env
+ExecStart=/usr/bin/node server.ts
+Restart=always
+RestartSec=5
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

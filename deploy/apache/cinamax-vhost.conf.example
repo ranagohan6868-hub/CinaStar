@@ -1,0 +1,31 @@
+# CinaMax Apache 2.4+ VirtualHost Example (Ubuntu / Debian / Windows XAMPP / Dedicated)
+<VirtualHost *:80>
+    ServerName yourdomain.com
+    ServerAlias www.yourdomain.com
+    DocumentRoot "/var/www/cinamax/dist"
+
+    # Allow chunked streaming endpoints without Apache premature body caps
+    LimitRequestBody 134217728
+
+    <Directory "/var/www/cinamax/dist">
+        Options -Indexes +FollowSymLinks
+        AllowOverride All
+        Require all granted
+    </Directory>
+
+    # Serve public images safely without PHP script execution
+    Alias /uploads "/var/www/cinamax/uploads"
+    <Directory "/var/www/cinamax/uploads">
+        Options -Indexes -ExecCGI
+        AllowOverride All
+        Require all granted
+    </Directory>
+
+    # Option 1 (Node.js Backend on VPS/Dedicated): Proxy /api to Express
+    ProxyPreserveHost On
+    ProxyPass /api http://127.0.0.1:3000/api
+    ProxyPassReverse /api http://127.0.0.1:3000/api
+
+    # Option 2 (PHP 8.2+ Hosting / Hostinger / cPanel / XAMPP):
+    # Omit ProxyPass /api above and place api/, backend/, config/, .htaccess in DocumentRoot.
+</VirtualHost>

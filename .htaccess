@@ -1,0 +1,42 @@
+Options -Indexes -MultiViews
+ServerSignature Off
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# Block direct HTTP access to sensitive directories and files
+<FilesMatch "^\.(env|htaccess|git)">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Block direct access to internal backend/config/database/storage/logs folders
+  RewriteRule ^(config|backend|database|storage|logs|src|server|docs)/ - [F,L,NC]
+  RewriteRule ^package(-lock)?\.json$ - [F,L,NC]
+
+  # Optional Production HTTPS enforcement (uncomment on Hostinger HTTPS hosting)
+  # RewriteCond %{HTTPS} !=on
+  # RewriteCond %{HTTP_HOST} !^localhost [NC]
+  # RewriteCond %{HTTP_HOST} !^127\.0\.0\.1 [NC]
+  # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Dynamic SEO endpoints
+  RewriteRule ^sitemap\.xml$ api/index.php?route=/sitemap.xml [QSA,L]
+  RewriteRule ^robots\.txt$ api/index.php?route=/robots.txt [QSA,L]
+
+  # Route all /api/* requests to PHP REST API entrypoint
+  RewriteRule ^api/(.*)$ api/index.php?route=/$1 [QSA,L]
+
+  # Serve existing files/assets directly (except hidden files blocked above)
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # React / Vite SPA fallback
+  RewriteRule ^ index.html [L]
+</IfModule>
